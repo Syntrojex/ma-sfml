@@ -4,8 +4,6 @@ const path = require('path');
 const { ask, closeInput, step } = require('./prompt');
 const { readManifest, deleteManifest } = require('./manifest');
 
-// Fallback file list used only when no manifest exists (e.g. project was
-// linked with an older version of ma-sfml, or the manifest was deleted by hand).
 const FALLBACK_VSCODE_FILES = [
   '.vscode/tasks.json',
   '.vscode/launch.json',
