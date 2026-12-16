@@ -17,8 +17,6 @@ module.exports = function cmdCheck() {
     return closeInput();
   }
 
-  // Verify the recorded files still actually exist — a manifest can go
-  // stale if the user deleted .vscode/ manually without using `remove`.
   const missing = (m.configFiles || []).filter(f => !fs.existsSync(path.join(cwd, f)));
 
   if (missing.length === (m.configFiles || []).length && missing.length > 0) {
