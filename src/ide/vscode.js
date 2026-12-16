@@ -27,10 +27,6 @@ function safeExeName(projectName) {
   return projectName.replace(/[^\w.-]+/g, '') || 'SFMLProject';
 }
 
-// tasks.json — build with g++ (MinGW)
-// -static-libgcc/-static-libstdc++/-static reduce "missing libstdc++-6.dll /
-// libgcc_s_seh-1.dll / libwinpthread-1.dll" runtime errors, which are the
-// #1 cause of "it compiled but won't run" reports from beginners.
 function tasksJson(sfmlPath, exeName) {
   const inc = sfmlPath.replace(/\\/g, '/') + '/include';
   const lib = sfmlPath.replace(/\\/g, '/') + '/lib';
@@ -58,9 +54,6 @@ function tasksJson(sfmlPath, exeName) {
   };
 }
 
-// launch.json — MinGW binaries need GDB, NOT the MSVC debugger (cppvsdbg).
-// Using cppvsdbg here (the earlier version's bug) fails silently or refuses
-// to bind to a MinGW/DWARF binary — "Debug" would look broken to the user.
 function launchJson(exeName) {
   return {
     version: '0.2.0',
@@ -107,12 +100,6 @@ function writeJson(filePath, obj) {
   fs.writeFileSync(filePath, JSON.stringify(obj, null, 2), 'utf8');
 }
 
-// Copy every DLL from SFML's bin/ folder into the project root — this is
-// where g++ -o writes the .exe, so the .exe finds them next to itself with
-// no PATH changes needed. Doing this at link-time (not via a VS Code task)
-// means it works whether the user runs via F5, terminal, or double-click.
-// `previousDlls` (from an earlier manifest) are removed first so relinking
-// with a different SFML version doesn't leave stale DLLs behind.
 function copySfmlDlls(sfmlPath, projectDir, previousDlls = []) {
   for (const old of previousDlls) {
     try { fs.unlinkSync(path.join(projectDir, old)); } catch {}
