@@ -44,8 +44,6 @@ function ask(question) {
 
 function closeInput() { process.stdin.destroy(); }
 
-// ── Flutter-doctor style step line — no animation, no in-place redraw,
-// so it never looks "stuck" in slower terminals like Windows cmd.exe.
 function step(ok, message) {
   const mark = ok ? green('\u2713') : red('\u2717');
   console.log(`  [${mark}]  ${message}`);
