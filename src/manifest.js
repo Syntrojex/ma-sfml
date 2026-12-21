@@ -8,9 +8,6 @@ function manifestPath(projectDir) {
   return path.join(projectDir, MANIFEST_NAME);
 }
 
-// Write manifest recording exactly what ma-sfml generated, so `check` and
-// `remove` never have to guess — no regex scraping of JSON/XML, no stale
-// assumptions if the user renamed things.
 function writeManifest(projectDir, data) {
   const manifest = {
     tool: 'ma-sfml',
