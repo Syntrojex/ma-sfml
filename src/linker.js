@@ -7,9 +7,6 @@ const { writeManifest, readManifest } = require('./manifest');
 const linkVscode = require('./ide/vscode');
 const linkVs     = require('./ide/vs');
 
-// Shared by `link` and `download` so both commands generate identical,
-// correctly-tracked output — no risk of one path forgetting the manifest
-// or using a different default project name than the other.
 function performLink(cwd, ide, sfml, { projectName, createProject }) {
   const prevManifest = readManifest(cwd);
   const previousDlls = (prevManifest && prevManifest.ide === 'vscode') ? (prevManifest.dlls || []) : [];
