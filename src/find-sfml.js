@@ -15,10 +15,6 @@ const COMMON_PATHS = [
   'C:\\Program Files (x86)\\SFML',
 ];
 
-// MinGW packages ship libsfml-*.a; MSVC (vc17) packages ship sfml-*.lib.
-// Checking the actual file extension — not just folder presence — stops
-// ma-sfml from picking an SFML install built for the wrong compiler
-// (which would fail to link with a confusing "unresolved external" error).
 function libExtensionMatches(libDir, ide) {
   let entries;
   try { entries = fs.readdirSync(libDir); } catch { return false; }
@@ -26,8 +22,6 @@ function libExtensionMatches(libDir, ide) {
   return entries.some(f => f.toLowerCase().endsWith(wantExt));
 }
 
-// A valid SFML folder has include/SFML/ and a lib/ or bin/ folder.
-// When `ide` is given, also verifies the lib files match that compiler.
 function isValidSfmlDir(dir, ide) {
   if (!fs.existsSync(path.join(dir, 'include', 'SFML'))) return false;
   const libDir = path.join(dir, 'lib');
@@ -43,9 +37,6 @@ function versionFromName(name) {
   return m ? m[1] : 'unknown';
 }
 
-// Proper numeric version comparison — alphabetical sort breaks once any
-// version segment reaches double digits (e.g. "2.10.0" would incorrectly
-// sort before "2.6.2" as plain strings).
 function compareVersions(a, b) {
   const pa = a.split('.').map(n => parseInt(n, 10) || 0);
   const pb = b.split('.').map(n => parseInt(n, 10) || 0);
