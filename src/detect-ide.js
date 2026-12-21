@@ -2,9 +2,6 @@
 const fs   = require('fs');
 const path = require('path');
 
-// Find .vcxproj path: current dir, then up to 2 levels deep.
-// Handles the common VS layout (Solution/ProjectName/ProjectName.vcxproj)
-// as well as slightly deeper custom layouts.
 function findVcxproj(dir) {
   return searchVcxproj(dir, 2);
 }
@@ -38,10 +35,6 @@ function detectIde(dir) {
 
   const names = entries.map(e => e.name);
 
-  // Visual Studio — .sln, .slnx (newer XML solution format), or a .vcxproj
-  // anywhere up to 2 levels deep (covers the standard Solution/Project/ layout
-  // and slightly deeper custom layouts). Reuses findVcxproj so detection and
-  // actual file-locating logic can never drift out of sync with each other.
   if (names.some(n => n.endsWith('.sln') || n.endsWith('.slnx') || n.endsWith('.vcxproj'))) return 'vs';
   if (findVcxproj(dir)) return 'vs';
 
