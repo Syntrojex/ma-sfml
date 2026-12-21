@@ -64,9 +64,6 @@ function pickAsset(assets, ide) {
       || win[0];
 }
 
-// ── Download (no in-place redrawn progress bar — just a start line + a
-// single done step, avoids the "stuck/laggy" feel some terminals show
-// when repainting a bar with carriage returns) ───────────────────────────────
 function downloadFile(url, destFile, label) {
   return new Promise((resolve, reject) => {
     console.log(`  Downloading ${label} ...`);
