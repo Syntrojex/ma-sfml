@@ -38,7 +38,6 @@ async function promptVersionSelect() {
   return releases[idx];
 }
 
-// ── Main ─────────────────────────────────────────────────────────────────────
 module.exports = async function cmdLink() {
   const cwd = process.cwd();
   console.log();
