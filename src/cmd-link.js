@@ -6,7 +6,6 @@ const { findSfml }                              = require('./find-sfml');
 const { fetchReleasesList, downloadAndInstall, extractZip } = require('./sfml-fetch');
 const { performLink }                           = require('./linker');
 
-// ── Show numbered version list, return chosen release ────────────────────────
 async function promptVersionSelect() {
   process.stdout.write('  Fetching available SFML versions...');
   let releases;
