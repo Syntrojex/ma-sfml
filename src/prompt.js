@@ -1,7 +1,6 @@
 'use strict';
 const { green, red } = require('./colors');
 
-// ── Persistent stdin buffer ───────────────────────────────────────────────────
 let _inputBuf = '';
 
 function ask(question) {
