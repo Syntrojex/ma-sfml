@@ -12,7 +12,6 @@ const DOWNLOADS_DIR = path.join(os.homedir(), 'Downloads');
 module.exports = async function cmdDownload() {
   console.log();
 
-  // 1. Fetch version list
   process.stdout.write('  Fetching available SFML versions...');
   let releases;
   try {
@@ -28,7 +27,6 @@ module.exports = async function cmdDownload() {
     return closeInput();
   }
 
-  // 2. Show version list
   console.log('  Available versions:\n');
   releases.forEach((r, i) => {
     const label = i === 0 ? `SFML ${r.tag}  (latest)` : `SFML ${r.tag}`;
@@ -45,13 +43,10 @@ module.exports = async function cmdDownload() {
   const selected = releases[idx];
   console.log();
 
-  // 3. Detect target IDE early — determines which asset variant (MinGW vs
-  //    vc17) we download, so the ZIP is directly usable when linking below.
   const cwd = process.cwd();
   const ide = detectIde(cwd);
   const assetIde = (ide === 'vs') ? 'vs' : 'vscode';
 
-  // 4. Download ZIP to Downloads folder (no extraction here)
   if (!fs.existsSync(DOWNLOADS_DIR)) fs.mkdirSync(DOWNLOADS_DIR, { recursive: true });
 
   let zipResult;
@@ -65,7 +60,6 @@ module.exports = async function cmdDownload() {
   step(true, `Saved to ${DOWNLOADS_DIR}`);
   console.log();
 
-  // 5. Ask to link current project
   const link = await ask('  Link to current project? (y/n) ');
   if (link.toLowerCase() !== 'y') {
     console.log('\n  Run  ma-sfml link  in any project folder to use it.\n');
@@ -80,7 +74,6 @@ module.exports = async function cmdDownload() {
     return closeInput();
   }
 
-  // 6. Extract to cache
   let sfml;
   try {
     const extracted = await extractZip(zipResult.zipPath);
@@ -92,7 +85,6 @@ module.exports = async function cmdDownload() {
 
   console.log();
 
-  // 7. Link (shared helper — same manifest/output behavior as `ma-sfml link`)
   const ideName = ide === 'vs' ? 'Visual Studio Community' : 'VS Code';
   step(true, `IDE detected — ${ideName}`);
 
